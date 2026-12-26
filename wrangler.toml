@@ -1,0 +1,32 @@
+name = "algocamp-welcome"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true       # Learnyst needs a public address to call
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]    # retries anything that failed
+
+[observability]
+enabled = true
+
+# Passwords, tokens and email addresses are Cloudflare secrets, not listed here.
+[vars]
+WELCOME_EVENTS = "*"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = "465"
+SMTP_SECURE = "true"
+MAIL_FROM_NAME = "AlgoCamp"
+COMPANY_NAME = "AlgoCamp"
+LMS_LOGIN_URL = "https://courses.algocamp.io/learn"
+DRY_RUN = "false"
+RETRY_MAX_ATTEMPTS = "8"
+DISCORD_INVITE_MAX_AGE_SEC = "0"
+DISCORD_INVITE_MAX_USES = "1"
+DISCORD_PRODUCT_CHANNELS = "Complete AI Engineer Bootcamp 2026: LLM, RAG, AI Agents=1516546870699098168;Advanced Hands On System Design HLD + LLD Course 2025=1405808696302501923;Advanced NodeJS Backend Development Course - AI Powered=1492432216784109614;Advanced Frontend Dev with React & Next JS | Elite 2.0=1263559451093499989;Backend Development in Springboot, AI & Micro Services 2026=1457153838921285796;Advanced AI System Design 3.0: Build Scalable LLM, RAG,Agent=1566175506884198455"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "algocamp-welcome"
+database_id = "be8d4733-359e-4fe1-8620-776b6c189f27"
